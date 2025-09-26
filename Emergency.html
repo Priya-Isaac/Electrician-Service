@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Service</title>
+    <link rel="stylesheet" href="Electic.css">
+    <style>
+        .urgent-main {
+  display: flex;
+  gap: 30px;
+  max-width: 1100px;
+  margin: 35px auto 0 auto;
+  align-items: flex-start;
+}
+.urgent-left {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.urgent-head {
+  font-size: 2.3rem;
+  font-weight: 600;
+  color: #232323;
+}
+.urgent-summary {
+  font-size: 1.8rem;
+  color: #252525;
+}
+.urgent-rating {
+  display: flex;
+  align-items: center;
+  margin-bottom: 3px;
+}
+.urgent-stars {
+  color: #ffd23a;
+  font-size: 1.9em;
+  margin-right: 9px;
+}
+.urgent-reviews {
+  color: #f49223;
+  font-size: 1.5rem;
+}
+.urgent-image-contact {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 6px;
+}
+.urgent-image {
+  width: 220px;
+  height: 200px;
+  border-radius: 4px;
+  border: 1px solid #eee;
+}
+.urgent-phone {
+  background: #f17821;
+  color: #fff;
+  border-radius: 22px;
+  padding: 10px 24px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  text-decoration: none;
+  margin-left: 12px;
+  transition: background 0.16s;
+}
+.urgent-phone:hover {
+  background: #d15a24;
+}
+
+.urgent-form {
+  flex: 1;
+  background: #3882c2;
+  border-radius: 16px;
+  padding: 22px 26px 25px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  min-width: 500px;
+  color: #fff;
+}
+.urgent-form-title {
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin-bottom: 3px;
+}
+.urgent-form-tip {
+  font-size: 0.97rem;
+  color: #f4f4f4;
+}
+.urgent-input {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 12px;
+  margin-bottom: 5px;
+  font-size: 1rem;
+  color: #202020;
+  background: #fff;
+}
+.urgent-submit {
+  background: #f17821;
+  color: #fff;
+  border-radius: 7px;
+  border: none;
+  padding: 12px 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-top: 7px;
+  cursor: pointer;
+  transition: background 0.17s;
+}
+.urgent-submit:hover {
+  background: #d15a24;
+}
+
+.choice-wrap {
+  max-width: 1100px;
+  margin: 45px auto 0 auto;
+}
+.choice-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  align-items: center;
+  margin-bottom: 21px;
+  color: #222;
+}
+.choice-grid {
+  display: flex;
+  gap: 25px;
+  justify-content: space-between;
+}
+.choice-card {
+  border: 2px solid #f5b674;
+  border-radius: 10px;
+  background: #fff;
+  padding: 25px 15px 16px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px;
+  min-height: 150px;
+  transition: box-shadow 0.17s;
+  box-sizing: border-box;
+}
+.choice-card:hover {
+  box-shadow: 0 4px 22px rgba(188,66,11,0.11);
+}
+.choice-icon {
+  font-size: 2.14rem;
+  margin-bottom: 8px;
+}
+.choice-text {
+  text-align: center;
+  font-size: 1rem;
+  color: #373737;
+  font-weight: 500;
+}
+.workmanship-banner {
+  display: flex;
+  align-items: stretch;
+  max-width: 1400px;
+  margin: 0 auto 0 auto;
+  box-sizing: border-box;
+}
+
+.workmanship-panel {
+  flex: 2;
+  background: #3882c2;
+  color: #fff;
+  padding: 30px 32px 26px 32px;
+  display: flex;
+  margin-top: 50px;
+  flex-direction: column;
+  border-top-left-radius: 3px;
+  border-bottom-left-radius: 3px;
+  justify-content: center;
+}
+
+.workmanship-title {
+  font-weight: 700;
+  font-size: 1.3rem;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.workmanship-text {
+  font-size: 1.1rem;
+  margin-bottom: 22px;
+  line-height: 1.5;
+  opacity: .95;
+}
+
+.workmanship-actions {
+  display: flex;
+  gap: 18px;
+  justify-content: center;
+}
+
+.workmanship-btn {
+  padding: 12px 33px;
+  background: #f07d32;
+  color: #fff;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.06rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.19s;
+}
+.workmanship-btn:hover {
+  background: #d15a24;
+}
+.message-style {
+  background: #fcac5b;
+  color: #1e1e1e;
+}
+.message-style:hover {
+  background: #e99426;
+  color: #fff;
+}
+
+.workmanship-imgbox {
+  flex: 1.2;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  margin-top: 50px;
+  min-width: 0;
+}
+.workmanship-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 100%;
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+}
+
+/* Contact Quick Bar */
+.contactquick-bar {
+  background: #d15a24;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin: 32px auto 0 auto;
+  max-width: 1340px;
+  border-radius: 13px;
+  padding: 25px 35px;
+  gap: 18px;
+}
+
+.contactquick-title {
+  line-height: 1.5;
+}
+
+.contactquick-phone {
+  display: inline-block;
+  background: #fff;
+  color: #d15a24;
+  border-radius: 23px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  padding: 10px 35px;
+  margin-left: 15px;
+  box-shadow: 0 1px 5px 0 rgba(100,40,8,0.07);
+}
+
+.alert-section {
+  display: flex;
+  justify-content: center;
+  margin: 38px 40px 0 0;
+}
+
+.alert-panel {
+  background: #3882c2;
+  color: #fff;
+  border-radius: 6px;
+  padding: 32px 38px 28px 38px;
+  max-width: 1200px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.alert-header {
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.alert-description {
+  font-size: 1.2rem;
+  line-height: 1.7;
+}
+
+.alert-list {
+  margin-top: 11px;
+  margin-bottom: 0;
+  padding-left: 22px;
+}
+
+.alert-list li {
+  margin-bottom: 35px;
+  font-size: 1.2rem;
+  list-style: disc inside;
+}
+    </style>
+</head>
+<body>
+  
+    <header>
+        <nav class="ee-navbar">
+  <div class="ee-navbar-top">
+    <div class="ee-navbar-brand">
+      <img src="IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams" class="ee-logo">
+      <span class="ee-brand-text">Electric <br>dreams</span>
+    </div>
+    <div class="ee-navbar-actions">
+      <a href="tel:+911234567890" class="ee-btn ee-call-btn">Call(+91)1234567890</a>
+      <a href="Account.html" class="ee-btn ee-book-btn">Book Now</a>
+    </div>
+  </div>
+  <div class="ee-navbar-bottom">
+    <form class="ee-search-form">
+      <input type="text" placeholder="Search electricians" class="ee-search-input">
+      <span class="ee-search-icon">&#128269;</span>
+    </form>
+    <ul class="ee-nav-links">
+      <li><a href="Home.html">Home</a></li>
+      <li class="ee-dropdown">
+        <a>Services &#x25BC;</a>
+        <ul class="ee-dropdown-menu">
+          <li class="ee-dropdown ee-mega">
+  <a href="#"></a>
+  <div class="ee-mega-menu">
+    <div class="ee-mega-col">
+      <h4>Commercial services</h4>
+      <ul>
+        <li><a href="Services.html">Commercial Lighting Installation</a></li>
+        <li><a href="Account.html">Commercial Electrician</a></li>
+        <li><a href="About.html">Commercial Lighting</a></li>
+        <li><a href="Services.html">Commercial Switchboard</a></li>
+        <li><a href="Contact.html">Electrical Testing & Tagging</a></li>
+        <li><a href="Contact.html">Electrical Maintenance</a></li>
+        <li><a href="Services.html">Electrical Safety Inspection</a></li>
+        <li><a href="Rasidential.html">Emergency & Outdoor Security Lighting</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col">
+      <h4>Residential services</h4>
+      <ul>
+        <li><a href="Rasidential.html">Air Conditioner Installation</a></li>
+        <li><a href="Rasidential.html">Appliance Installation</a></li>
+        <li><a href="Rasidential.html">CCTV & Alarm Installation</a></li>
+        <li><a href="Rasidential.html">Digital Antenna & TV Installation</a></li>
+        <li><a href="#">Electrical Safety Inspection</a></li>
+        <li><a href="#">Energy Assessment & Management</a></li>
+        <li><a href="#">Smart Home Installation</a></li>
+        <li><a href="#">Lighting, Fans and PowerPoints</a></li>
+        <li><a href="#">Smoke Alarm Installation</a></li>
+        <li><a href="#">Switchboard Health Check</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col ee-mega-desc">
+      <h4>Why Choose Us?</h4>
+      <p>
+        Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+      </p>
+    </div>
+  </div>
+</li>
+        </ul>
+      </li>
+      <li><a href="Emergency.html">Emergency electrician</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Account.html">Contact</a></li>
+      <li><a href="Area-of-services.html">Areas we services</a></li>
+      <li><a href="Account.html">Account</a></li>
+      <li><a href="Cart.html">Cart</a></li>
+    </ul>
+  </div>
+</nav>
+</header>
+
+
+<section class="hero-banner">
+    <img src="IMG_20250619_181520_452.jpg" alt="Cleaning Service" class="hero-image">
+    </section>
+
+    <div class="urgent-main">
+  <div class="urgent-left">
+    <div class="urgent-head">Professional Emergency Electrician - Fast &amp; Reliable</div>
+    <div class="urgent-summary">
+      24-hour Electrician in Electric dreams. Call Our Professional Electricians Now To Get Help Fast
+    </div>
+    <div class="urgent-rating">
+      <span class="urgent-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+      <span class="urgent-reviews">Over 215 google reviews</span>
+    </div>
+    <div class="urgent-image-contact">
+      <img src="IMG_20250620_140801_142.jpg" alt="Emergency 24/7" class="urgent-image">
+      <a href="tel:+911234567890" class="urgent-phone">Call: (+91)1234567890</a>
+    </div>
+  </div>
+  <form class="urgent-form">
+    <div class="urgent-form-title">Request a call back</div>
+    <div class="urgent-form-tip">Fill-in your details below and we will get back to you within 30 minutes or less!</div>
+    <input type="text" class="urgent-input" name="name" placeholder="Name">
+    <input type="text" class="urgent-input" name="mobile" placeholder="Mobile">
+    <input type="email" class="urgent-input" name="email" placeholder="Email address">
+    <input type="text" class="urgent-input" name="services" placeholder="Services">
+    <button type="submit" class="urgent-submit">Send Message</button>
+  </form>
+</div>
+
+<div class="choice-wrap">
+  <h3 class="choice-title">Why choose our electrician?</h3>
+  <div class="choice-grid">
+    <div class="choice-card">
+      <span class="choice-icon">&#128295;</span>
+      <div class="choice-text">Lifetime Workmanship Warranty</div>
+    </div>
+    <div class="choice-card">
+      <span class="choice-icon">&#128176;</span>
+      <div class="choice-text">Money Back Guarantee</div>
+    </div>
+    <div class="choice-card">
+      <span class="choice-icon">&#128657;</span>
+      <div class="choice-text">24/7 Emergency Service</div>
+    </div>
+    <div class="choice-card">
+      <span class="choice-icon">&#11088;</span>
+      <div class="choice-text">190+ 5-Star Customer Reviews</div>
+    </div>
+    <div class="choice-card">
+      <span class="choice-icon">&#127942;</span>
+      <div class="choice-text">Awarded For Service Excellence</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="workmanship-banner">
+  <div class="workmanship-panel">
+    <div class="workmanship-title">Quality Workmanship</div>
+    <div class="workmanship-text">
+      At electrical dreams, we understand that electrical emergencies can happen at any time. Whether it’s a power outage, faulty wiring, sparking outlets, or an electrical hazard, our emergency electricians are ready to respond quickly to restore safety and functionality to your home or business.<br><br>
+      When you need us for an emergency electrical service, our licensed electricians will promptly assess the situation, identify the cause, and provide fast, effective repairs. We follow Australian safety standards and use high-quality equipment to resolve issues safely, preventing further risks or damage.<br><br>
+      Our lifetime workmanship warranty reflects our confidence in the reliability of our services. If you encounter electrical problems related to our repairs, we will be there to resolve them efficiently and professionally. Your safety is our top priority.<br><br>
+      Choose Adelaide Urban Electrical for reliable emergency electrical services and get the help you need—day or night. With our expert team, you can have peace of mind knowing your electrical issues will be resolved quickly and safely.
+    </div>
+    <div class="workmanship-actions">
+      <button type="button" class="workmanship-btn">Call Now</button>
+      <button type="button" class="workmanship-btn message-style">Send a Message</button>
+    </div>
+  </div>
+  <div class="workmanship-imgbox">
+    <img src="IMG_20250617_205804_345.jpg" alt="Electricians" class="workmanship-img">
+  </div>
+</div>
+
+<div class="contactquick-bar">
+  <span class="contactquick-title">
+    Get in Touch with Electric Dreams Electrical Today
+  </span>
+  <span class="contactquick-phone">
+    Call:(+91)1234567890
+  </span>
+</div>
+
+
+<div class="alert-section">
+  <div class="alert-panel">
+    <div class="alert-header">Signs you need an emergency electrician</div>
+    <div class="alert-description">
+      Many signs indicate when it’s time to call a 24 hour electrician for help with your electrical problems. Here’s a quick list of what to look for:
+      <ul class="alert-list">
+        <li>
+          <strong>Smoke coming out of your outlets</strong> &mdash; Smoke from power outlets can signify that the wiring in your home or business is faulty and needs to be replaced. If you don’t have an after-hours electrician on hand to inspect the problem, it could cause a fire. If you see smoke or hear crackling sounds from an outlet, turn off the power at the breaker box and call an expert.
+        </li>
+        <li>
+          <strong>Smell of burning electronics</strong> &mdash; When you suddenly smell burning electronics, something might be wrong with your electrical system. If the smell is strong and seems to be coming from more than one device in your home, it’s time to call an emergency electrician.
+        </li>
+        <li>
+          <strong>Sudden isolated loss of power</strong> &mdash; If there is a sudden loss of power over a small area or within one room of your home, this could be due to a short circuit or blown fuse, or it could result from faulty wiring that needs to be repaired immediately.
+        </li>
+        <li>
+          <strong>Circuit breaker keeps tripping or resetting</strong> &mdash; Circuit breakers are supposed to trip when they sense too much current, but if they trip too often, there might be something wrong with the wiring, or your breaker may be faulty.
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<!-- Footer Section: Electric Dreams -->
+<footer class="footer-section">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <!-- Replace with SVG or image if needed -->
+        <span class="footer-logo-icon">ED</span>
+      </div>
+      <div class="footer-text">
+        <p>Voltaic Electrical provides expert residential, commercial, and emergency electrical services across Perth.</p>
+        <div class="footer-social">
+          <a href="#"><img src="instagram-icon.svg" alt="Instagram" /></a>
+          <a href="#"><img src="facebook-icon.svg" alt="Facebook" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-section-list">
+      <h4>Services</h4>
+      <ul>
+        <li>Lighting</li>
+        <li>Private Power Poles</li>
+        <li>Smoke Alarms</li>
+        <li>EV Chargers</li>
+        <li>Air Conditioning</li>
+        <li>Thermographic Imaging</li>
+        <li>View All</li>
+      </ul>
+    </div>
+    <div class="footer-section-list">
+      <h4>Company</h4>
+      <ul>
+        <li>About</li>
+        <li>Service Areas</li>
+        <li>Contact</li>
+        <li>Reviews</li>
+        <li>Resources</li>
+        <li>Sitemap</li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Get in Touch</h4>
+      <ul>
+        <li><span>📍</span> Location, Chennai</li>
+        <li><span>📞</span> +91 1234567890</li>
+        <li><span>✉</span> Support@electricdreams.com</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+
+</html>

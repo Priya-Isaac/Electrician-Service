@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Service</title>
+    <link rel="stylesheet" href="Electic.css">
+    <style>
+        
+ .commercial-wrapper {
+  display: flex;
+  align-items: center;
+  background: #3882c2;
+  border-top: 5px solid #e06520;
+  border-bottom: 5px solid #e06520;
+  padding: 32px 0;
+  justify-content: space-between;
+  max-width: 100%;
+}
+
+.commercial-content {
+  flex: 2;
+  color: #fff;
+  padding-left: 40px;
+  text-align: left;
+}
+
+.service-title {
+  margin-top: 0;
+  margin-bottom: 16px;
+  font-size: 2.4rem;
+  font-family: Arial, sans-serif;
+  font-weight: 700;
+}
+
+.service-desc {
+  font-size: 1.5rem;
+  line-height: 1.6;
+  max-width: 450px;
+}
+
+.service-photo {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-right: 40px;
+}
+
+.photo-circle {
+  width: 280px;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #3882c2;
+  background: #fff;
+}
+
+.service-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  padding: 40px 0 40px 0;
+  max-width: 1350px;
+  margin: 0 auto;
+}
+
+.service-item {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  overflow: hidden;
+  transition: transform 0.2s;
+  position: relative;
+  min-width: 0;
+}
+
+.service-item:hover {
+  transform: translateY(-5px) scale(1.01);
+}
+
+.service-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  display: block;
+}
+
+.service-details {
+  display: flex;
+  flex-direction: column;
+  background: #1976d2;
+  color: #fff;
+  padding: 22px 18px 22px 18px;
+  flex: 1;
+  position: relative;
+}
+
+.service-header {
+  font-weight: 600;
+  font-size: 1.12rem;
+  margin-bottom: 7px;
+}
+
+.service-info {
+  display: block;
+  font-size: 0.98rem;
+  margin-bottom: 16px;
+  opacity: 0.95;
+}
+
+.service-arrow {
+  position: absolute;
+  bottom: 16px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #1976d2;
+  font-size: 1.55rem;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(25,118,210,0.09);
+  transition: background 0.23s, color 0.23s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-arrow:hover {
+  background: #1976d2;
+  color: #fff;
+}
+
+
+.contact-panel {
+  display: flex;
+  background: #d15a24;
+  border-radius: 12px;
+  padding: 35px 22px;
+  gap: 34px;
+  max-width: 1200px;
+  margin: 26px auto;
+  border: 7px solid #fff;
+  box-sizing: border-box;
+}
+
+.contact-info-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.panel-header {
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 6px;
+  letter-spacing: 0.02em;
+}
+
+.brand-connect {
+  font-size: 1.18rem;
+  color: #fff;
+  margin-bottom: 20px;
+  font-weight: bold;
+  letter-spacing: 0.01em;
+}
+
+.quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.connect-box {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 9px;
+  padding: 13px 13px;
+  min-width: 250px;
+  box-shadow: 0 2px 10px rgba(188,66,11,0.08);
+}
+
+.circle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-right: 16px;
+}
+
+.detail-text {
+  color: #242424;
+  font-size: 1.09rem;
+  line-height: 1.2;
+}
+
+.send-form {
+  flex: 2;
+  background: #fff;
+  border-radius: 12px;
+  padding: 21px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  gap: 16px;
+  min-width: 360px;
+}
+
+.input-row {
+  display: flex;
+  gap: 16px;
+}
+
+.input-block, .input-stretch {
+  padding: 9px 13px;
+  border-radius: 7px;
+  border: 1.5px solid #cfcfcf;
+  font-size: 1rem;
+  margin-bottom: 7px;
+  font-family: inherit;
+  color: #2a2a2a;
+}
+
+.input-block {
+  width: 45%;
+}
+
+.input-stretch {
+  width: 100%;
+  resize: none;
+}
+
+.submit-action {
+  margin-top: 7px;
+  padding: 12px 0;
+  width: 100%;
+  background: #d15a24;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.08rem;
+  border-radius: 9px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.16s;
+}
+
+.submit-action:hover {
+  background: #c0481c;
+}
+    </style>
+</head>
+<body>
+  
+    <header>
+        <nav class="ee-navbar">
+  <div class="ee-navbar-top">
+    <div class="ee-navbar-brand">
+      <img src="IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams" class="ee-logo">
+      <span class="ee-brand-text">Electric <br>dreams</span>
+    </div>
+    <div class="ee-navbar-actions">
+      <a href="tel:+911234567890" class="ee-btn ee-call-btn">Call(+91)1234567890</a>
+      <a href="Account.html" class="ee-btn ee-book-btn">Book Now</a>
+    </div>
+  </div>
+  <div class="ee-navbar-bottom">
+    <form class="ee-search-form">
+      <input type="text" placeholder="Search electricians" class="ee-search-input">
+      <span class="ee-search-icon">&#128269;</span>
+    </form>
+    <ul class="ee-nav-links">
+      <li><a href="Home.html">Home</a></li>
+      <li class="ee-dropdown">
+        <a>Services &#x25BC;</a>
+        <ul class="ee-dropdown-menu">
+          <li class="ee-dropdown ee-mega">
+  <a href="#"></a>
+  <div class="ee-mega-menu">
+    <div class="ee-mega-col">
+      <h4>Commercial services</h4>
+      <ul>
+        <li><a href="Services.html">Commercial Lighting Installation</a></li>
+        <li><a href="Account.html">Commercial Electrician</a></li>
+        <li><a href="About.html">Commercial Lighting</a></li>
+        <li><a href="Services.html">Commercial Switchboard</a></li>
+        <li><a href="Contact.html">Electrical Testing & Tagging</a></li>
+        <li><a href="Contact.html">Electrical Maintenance</a></li>
+        <li><a href="Services.html">Electrical Safety Inspection</a></li>
+        <li><a href="Rasidential.html">Emergency & Outdoor Security Lighting</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col">
+      <h4>Residential services</h4>
+      <ul>
+        <li><a href="Rasidential.html">Air Conditioner Installation</a></li>
+        <li><a href="Rasidential.html">Appliance Installation</a></li>
+        <li><a href="Rasidential.html">CCTV & Alarm Installation</a></li>
+        <li><a href="Rasidential.html">Digital Antenna & TV Installation</a></li>
+        <li><a href="#">Electrical Safety Inspection</a></li>
+        <li><a href="#">Energy Assessment & Management</a></li>
+        <li><a href="#">Smart Home Installation</a></li>
+        <li><a href="#">Lighting, Fans and PowerPoints</a></li>
+        <li><a href="#">Smoke Alarm Installation</a></li>
+        <li><a href="#">Switchboard Health Check</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col ee-mega-desc">
+      <h4>Why Choose Us?</h4>
+      <p>
+        Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+      </p>
+    </div>
+  </div>
+</li>
+        </ul>
+      </li>
+      <li><a href="Emergency.html">Emergency electrician</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Account.html">Contact</a></li>
+      <li><a href="Area-of-services.html">Areas we services</a></li>
+      <li><a href="Account.html">Account</a></li>
+      <li><a href="Cart.html">Cart</a></li>
+    </ul>
+  </div>
+</nav>
+</header>
+
+
+<section class="commercial-wrapper">
+  <div class="commercial-content">
+    <h2 class="service-title">Commercial Services</h2>
+    <p class="service-desc">
+      Our licensed electricians are experienced in handling the unique electrical demands of commercial properties,
+      from offices and retail spaces to restaurants and warehouses.
+    </p>
+  </div>
+  <div class="service-photo">
+    <img src="IMG_20250617_202924_846.jpg" class="photo-circle" alt="Electrician at work">
+  </div>
+</section>
+
+
+<div class="service-board">
+  <figure class="service-item">
+    <a href="lighting.html">
+    <img src="IMG_20250617_203029_459.jpg" alt="Lighting installation" class="service-image">
+    <figcaption class="service-details">
+      <span class="service-header">Lighting installation</span>
+      <small class="service-info">Energy-efficient lighting solutions for your home or business.</small>
+      <button class="service-arrow">&#8594;</button>
+    </figcaption>
+    </a>
+  </figure>
+
+  <figure class="service-item">
+    <img src="IMG_20250618_191828_640.jpg" alt="Commercial electrician" class="service-image">
+    <figcaption class="service-details">
+      <span class="service-header">Commercial electrician</span>
+      <small class="service-info">Specializes in installing, maintaining, and repairing</small>
+      <button class="service-arrow">&#8594;</button>
+    </figcaption>
+  </figure>
+
+  <figure class="service-item">
+    <img src="IMG_20250618_191851_312.jpg" alt="Commercial lighting" class="service-image">
+    <figcaption class="service-details">
+      <span class="service-header">Commercial lighting</span>
+      <small class="service-info">Encompasses various illumination systems designed for functionality</small>
+      <button class="service-arrow">&#8594;</button>
+    </figcaption>
+  </figure>
+
+  <figure class="service-item">
+    <img src="IMG_20250618_191930_552.jpg" alt="Switchboard" class="service-image">
+    <figcaption class="service-details">
+      <span class="service-header">Switchboard</span>
+      <small class="service-info">Troubleshooting electrical faults, replacing damaged components</small>
+      <button class="service-arrow">&#8594;</button>
+    </figcaption>
+  </figure>
+
+  <figure class="service-item">
+    <img src="IMG_20250618_191939_627.jpg" alt="Electrical testing & tagging" class="service-image">
+    <figcaption class="service-details">
+      <span class="service-header">Electrical testing& tagging</span>
+      <small class="service-info">Safe for use by inspecting, testing, and labeling it with the results</small>
+      <button class="service-arrow">&#8594;</button>
+    </figcaption>
+  </figure>
+
+  <figure class="service-item">
+    <img src="IMG_20250618_192010_817.jpg" alt="Electrical maintenance" class="service-image">
+    <figcaption class="service-details">
+      <span class="service-header">Electrical maintenance</span>
+      <small class="service-info">Inspecting, testing, and repairing electrical systems and equipment</small>
+      <button class="service-arrow">&#8594;</button>
+    </figcaption>
+  </figure>
+
+  <figure class="service-item">
+    <img src="IMG_20250618_192050_373.jpg" alt="Electrical safety inspection" class="service-image">
+    <figcaption class="service-details">
+      <span class="service-header">Electrical safety inspection</span>
+      <small class="service-info">Assesses a property’s electrical system to ensure it meets safety standards</small>
+      <button class="service-arrow">&#8594;</button>
+    </figcaption>
+  </figure>
+
+  <figure class="service-item">
+    <img src="IMG_20250618_192114_988.jpg" alt="Emergency & outdoor security lighting" class="service-image">
+    <figcaption class="service-details">
+      <span class="service-header">Emergency& outdoor security lighting</span>
+      <small class="service-info">Reliable emergency solutions for outdoor applications</small>
+      <button class="service-arrow">&#8594;</button>
+    </figcaption>
+  </figure>
+
+  <figure class="service-item">
+    <img src="IMG_20250618_190725_107.jpg" alt="installation of cctv" class="service-image">
+    <figcaption class="service-details">
+      <span class="service-header">Installation of Security Cams</span>
+      <small class="service-info">Complete installation and Service of CCTV for House and Office </small>
+      <button class="service-arrow">&#8594;</button>
+    </figcaption>
+  </figure>
+</div>
+
+
+
+<div class="contact-panel">
+  <div class="contact-info-section">
+    <span class="panel-header">Get in Touch</span>
+    <h3 class="brand-connect">Contact Electric Dreams</h3>
+    <div class="quick-links">
+      <div class="connect-box">
+        <span class="circle-icon"><svg height="26" width="26"><circle cx="13" cy="13" r="13" fill="#d54817"/><text x="8" y="19" fill="#fff" font-size="18">&#128222;</text></svg></span>
+        <div class="detail-text">
+          <strong>Call us 24/7</strong>
+          <br>
+          <span>(+91)1234567890</span>
+        </div>
+      </div>
+      <div class="connect-box">
+        <span class="circle-icon"><svg height="26" width="26"><circle cx="13" cy="13" r="13" fill="#d54817"/><text x="8" y="19" fill="#fff" font-size="18">&#128179;</text></svg></span>
+        <div class="detail-text">
+          <strong>$ Callout free</strong>
+          <br>
+          <span>During business hours(7.00 AM-5.00PM)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <form class="send-form">
+    <div class="input-row">
+      <input type="text" class="input-block" placeholder="First Name" name="firstname">
+      <input type="text" class="input-block" placeholder="Last Name" name="lastname">
+    </div>
+    <div class="input-row">
+      <input type="text" class="input-block" placeholder="Phone number" name="phone">
+      <input type="email" class="input-block" placeholder="Email id" name="email">
+    </div>
+    <input type="text" class="input-stretch" placeholder="Address" name="address">
+    <textarea class="input-stretch" rows="3" placeholder="Type your message..." name="message"></textarea>
+    <button type="submit" class="submit-action">Send Message</button>
+  </form>
+</div>
+
+
+
+
+<!-- Footer Section: Electric Dreams -->
+<footer class="footer-section">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <!-- Replace with SVG or image if needed -->
+        <span class="footer-logo-icon">ED</span>
+      </div>
+      <div class="footer-text">
+        <p>Voltaic Electrical provides expert residential, commercial, and emergency electrical services across Perth.</p>
+        <div class="footer-social">
+          <a href="#"><img src="instagram-icon.svg" alt="Instagram" /></a>
+          <a href="#"><img src="facebook-icon.svg" alt="Facebook" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-section-list">
+      <h4>Services</h4>
+      <ul>
+        <li>Lighting</li>
+        <li>Private Power Poles</li>
+        <li>Smoke Alarms</li>
+        <li>EV Chargers</li>
+        <li>Air Conditioning</li>
+        <li>Thermographic Imaging</li>
+        <li>View All</li>
+      </ul>
+    </div>
+    <div class="footer-section-list">
+      <h4>Company</h4>
+      <ul>
+        <li>About</li>
+        <li>Service Areas</li>
+        <li>Contact</li>
+        <li>Reviews</li>
+        <li>Resources</li>
+        <li>Sitemap</li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Get in Touch</h4>
+      <ul>
+        <li><span>📍</span> Location, Chennai</li>
+        <li><span>📞</span> +91 1234567890</li>
+        <li><span>✉</span> Support@electricdreams.com</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+
+</html>

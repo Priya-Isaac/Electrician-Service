@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Service</title>
+    <link rel="stylesheet" href="Electic.css">
+    <style>
+        .container {
+      width: 500px;
+      margin: 30px auto;
+      box-shadow: 10px 10px 10px 10px rgba(17, 17, 17, 0.2);
+      border-radius: 16px;
+      border:1px solid black;
+      background: #fff;
+      padding: 30px 25px 25px 25px;
+      text-align: left;
+    }
+    .login-header {
+      font-weight: 600;
+      font-size: 25px;
+      text-align: center;
+      margin: 25px 0 18px 0;
+    }
+    .icon-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .user-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #f3f3f3;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      margin-right: 16px;
+    }
+    .box-title {
+      font-size: 22px;
+      font-weight: 500;
+    }
+    label {
+      font-size: 20px;
+      font-weight: 500;
+      display: block;
+      margin-bottom: 4px;
+    }
+    input[type="text"], input[type="email"], input[type="password"] {
+      width: 95%;
+      padding: 10px;
+      margin-bottom: 10px;
+      font-size: 20px;
+      border-radius: 8px;
+      border: 1px solid #d1d1d1;
+      box-sizing: border-box;
+      background: #f8f8f8;
+    }
+    .small-note {
+      font-size: 18px;
+      color: #a2a2a2;
+      margin-bottom: 4px;
+    }
+    .btn-orange {
+      background: #f26722;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 20px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: background 0.25s;
+      margin-top: 5px;
+    }
+    .btn-orange:hover {
+      background: #d7541b;
+    }
+    .signin-flex {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .signin-half {
+      flex: 1;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 500;
+      text-align: center;
+      margin-top: 20px;
+      margin-bottom: 14px;
+    }
+    </style>
+</head>
+<body>
+  
+    <header>
+        <nav class="ee-navbar">
+  <div class="ee-navbar-top">
+    <div class="ee-navbar-brand">
+      <img src="IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams" class="ee-logo">
+      <span class="ee-brand-text">Electric <br>dreams</span>
+    </div>
+    <div class="ee-navbar-actions">
+      <a href="tel:+911234567890" class="ee-btn ee-call-btn">Call(+91)1234567890</a>
+      <a href="Account.html" class="ee-btn ee-book-btn">Book Now</a>
+    </div>
+  </div>
+  <div class="ee-navbar-bottom">
+    <form class="ee-search-form">
+      <input type="text" placeholder="Search electricians" class="ee-search-input">
+      <span class="ee-search-icon">&#128269;</span>
+    </form>
+    <ul class="ee-nav-links">
+      <li><a href="Home.html">Home</a></li>
+      <li class="ee-dropdown">
+        <a>Services &#x25BC;</a>
+        <ul class="ee-dropdown-menu">
+          <li class="ee-dropdown ee-mega">
+  <a href="#"></a>
+  <div class="ee-mega-menu">
+    <div class="ee-mega-col">
+      <h4>Commercial services</h4>
+      <ul>
+        <li><a href="Services.html">Commercial Lighting Installation</a></li>
+        <li><a href="Account.html">Commercial Electrician</a></li>
+        <li><a href="About.html">Commercial Lighting</a></li>
+        <li><a href="Services.html">Commercial Switchboard</a></li>
+        <li><a href="Contact.html">Electrical Testing & Tagging</a></li>
+        <li><a href="Contact.html">Electrical Maintenance</a></li>
+        <li><a href="Services.html">Electrical Safety Inspection</a></li>
+        <li><a href="Rasidential.html">Emergency & Outdoor Security Lighting</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col">
+      <h4>Residential services</h4>
+      <ul>
+        <li><a href="Rasidential.html">Air Conditioner Installation</a></li>
+        <li><a href="Rasidential.html">Appliance Installation</a></li>
+        <li><a href="Rasidential.html">CCTV & Alarm Installation</a></li>
+        <li><a href="Rasidential.html">Digital Antenna & TV Installation</a></li>
+        <li><a href="#">Electrical Safety Inspection</a></li>
+        <li><a href="#">Energy Assessment & Management</a></li>
+        <li><a href="#">Smart Home Installation</a></li>
+        <li><a href="#">Lighting, Fans and PowerPoints</a></li>
+        <li><a href="#">Smoke Alarm Installation</a></li>
+        <li><a href="#">Switchboard Health Check</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col ee-mega-desc">
+      <h4>Why Choose Us?</h4>
+      <p>
+        Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+      </p>
+    </div>
+  </div>
+</li>
+        </ul>
+      </li>
+      <li><a href="Emergency.html">Emergency electrician</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Account.html">Contact</a></li>
+      <li><a href="Area-of-services.html">Areas we services</a></li>
+      <li><a href="Account.html">Account</a></li>
+      <li><a href="Cart.html">Cart</a></li>
+    </ul>
+  </div>
+</nav>
+</header>
+
+<div class="login-header">Account Log in or Sign in</div>
+  <!-- First box: Phone number login -->
+  <div class="container">
+    <div class="icon-row">
+      <span class="user-icon">👤</span>
+      <span class="box-title">Log in to book your services</span>
+    </div>
+    <label for="phone1">Enter Phone Number</label>
+    <input id="phone1" type="text" placeholder="Phone number">
+    <div style="margin-bottom:8px;">
+      <button class="btn-orange">Log in</button>
+    </div>
+    <div class="small-note">
+      Enter mobile number, we will send a verification code.
+    </div>
+  </div>
+  <!-- Second box: Sign in with email/mobile -->
+  <div class="container" style="margin-top:32px;">
+    <div class="section-title">Sign In with email or mobile number</div>
+    <div class="signin-flex">
+      <!-- Left: Phone -->
+      <div class="signin-half">
+        <label for="phone2">Phone Number</label>
+        <input id="phone2" type="text" placeholder="Phone number">
+        <button class="btn-orange" style="width:100%;">Verify</button>
+      </div>
+      <!-- Right: Email -->
+      <div class="signin-half">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="Email id">
+        <label for="password">Password</label>
+        <input id="password" type="password" placeholder="10 digit">
+        <button class="btn-orange" style="width:100%;">Sign in</button>
+      </div>
+    </div>
+  </div>
+
+<!-- Footer Section: Electric Dreams -->
+<footer class="footer-section">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <!-- Replace with SVG or image if needed -->
+        <span class="footer-logo-icon">ED</span>
+      </div>
+      <div class="footer-text">
+        <p>Voltaic Electrical provides expert residential, commercial, and emergency electrical services across Perth.</p>
+        <div class="footer-social">
+          <a href="#"><img src="instagram-icon.svg" alt="Instagram" /></a>
+          <a href="#"><img src="facebook-icon.svg" alt="Facebook" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-section-list">
+      <h4>Services</h4>
+      <ul>
+        <li>Lighting</li>
+        <li>Private Power Poles</li>
+        <li>Smoke Alarms</li>
+        <li>EV Chargers</li>
+        <li>Air Conditioning</li>
+        <li>Thermographic Imaging</li>
+        <li>View All</li>
+      </ul>
+    </div>
+    <div class="footer-section-list">
+      <h4>Company</h4>
+      <ul>
+        <li>About</li>
+        <li>Service Areas</li>
+        <li>Contact</li>
+        <li>Reviews</li>
+        <li>Resources</li>
+        <li>Sitemap</li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Get in Touch</h4>
+      <ul>
+        <li><span>📍</span> Location, Chennai</li>
+        <li><span>📞</span> +91 1234567890</li>
+        <li><span>✉</span> Support@electricdreams.com</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+
+</html>

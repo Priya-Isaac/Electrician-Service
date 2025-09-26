@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Service</title>
+    <link rel="stylesheet" href="Electic.css">
+    <style>
+         .container {
+      max-width: 1300px;
+      margin: 40px auto 0;
+      padding: 20px;
+      background: #fff;
+    }
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      color: #cb5a18;
+      margin-bottom: 8px;
+    }
+    .subheading {
+      text-align: center;
+      font-size: 20px;
+      margin-bottom: 18px;
+      color: #333;
+    }
+    .area-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px 32px;
+      margin-bottom: 38px;
+    }
+    .area-grid div {
+      background: #f4f4f4;
+      border-radius: 5px;
+      padding: 12px;
+      text-align: center;
+      color: #333;
+      font-size: 22px;
+      margin-bottom: 2px;
+      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      box-shadow: none;
+      border: 2px solid transparent;
+    }
+    .area-grid div:hover{
+        background: #cb5a18;
+        color: #fff;
+        box-shadow: 0 0 12px #cb5a18;
+    }
+    .footer-bar {
+      background: #cb5a18;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-radius: 8px;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 22px 32px;
+      margin-bottom: 45px;
+    }
+    .footer-bar span {
+      font-size: 20px;
+      font-weight: 600;
+    }
+    .footer-bar .btn {
+      background: #fff;
+      color: #cb5a18;
+      font-size: 18px;
+      border-radius: 24px;
+      padding: 10px 26px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .footer-bar .btn:hover {
+      background: #ffe8da;
+    }
+    @media (max-width: 700px) {
+      .area-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer-bar {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+        padding: 18px 8px;
+      }
+    }
+    @media (max-width: 450px) {
+      .area-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-bar .btn,
+      .footer-bar span {
+        font-size: 16px;
+        padding: 8px 16px;
+      }
+    }
+    </style>
+</head>
+<body>
+  
+    <header>
+        <nav class="ee-navbar">
+  <div class="ee-navbar-top">
+    <div class="ee-navbar-brand">
+      <img src="IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams" class="ee-logo">
+      <span class="ee-brand-text">Electric <br>dreams</span>
+    </div>
+    <div class="ee-navbar-actions">
+      <a href="tel:+911234567890" class="ee-btn ee-call-btn">Call(+91)1234567890</a>
+      <a href="Account.html" class="ee-btn ee-book-btn">Book Now</a>
+    </div>
+  </div>
+  <div class="ee-navbar-bottom">
+    <form class="ee-search-form">
+      <input type="text" placeholder="Search electricians" class="ee-search-input">
+      <span class="ee-search-icon">&#128269;</span>
+    </form>
+    <ul class="ee-nav-links">
+      <li><a href="Home.html">Home</a></li>
+      <li class="ee-dropdown">
+        <a>Services &#x25BC;</a>
+        <ul class="ee-dropdown-menu">
+          <li class="ee-dropdown ee-mega">
+  <a href="#"></a>
+  <div class="ee-mega-menu">
+    <div class="ee-mega-col">
+      <h4>Commercial services</h4>
+      <ul>
+        <li><a href="Services.html">Commercial Lighting Installation</a></li>
+        <li><a href="Account.html">Commercial Electrician</a></li>
+        <li><a href="About.html">Commercial Lighting</a></li>
+        <li><a href="Services.html">Commercial Switchboard</a></li>
+        <li><a href="Contact.html">Electrical Testing & Tagging</a></li>
+        <li><a href="Contact.html">Electrical Maintenance</a></li>
+        <li><a href="Services.html">Electrical Safety Inspection</a></li>
+        <li><a href="Rasidential.html">Emergency & Outdoor Security Lighting</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col">
+      <h4>Residential services</h4>
+      <ul>
+        <li><a href="Rasidential.html">Air Conditioner Installation</a></li>
+        <li><a href="Rasidential.html">Appliance Installation</a></li>
+        <li><a href="Rasidential.html">CCTV & Alarm Installation</a></li>
+        <li><a href="Rasidential.html">Digital Antenna & TV Installation</a></li>
+        <li><a href="#">Electrical Safety Inspection</a></li>
+        <li><a href="#">Energy Assessment & Management</a></li>
+        <li><a href="#">Smart Home Installation</a></li>
+        <li><a href="#">Lighting, Fans and PowerPoints</a></li>
+        <li><a href="#">Smoke Alarm Installation</a></li>
+        <li><a href="#">Switchboard Health Check</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col ee-mega-desc">
+      <h4>Why Choose Us?</h4>
+      <p>
+        Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+      </p>
+    </div>
+  </div>
+</li>
+        </ul>
+      </li>
+      <li><a href="Emergency.html">Emergency electrician</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Account.html">Contact</a></li>
+      <li><a href="Area-of-services.html">Areas we services</a></li>
+      <li><a href="Account.html">Account</a></li>
+      <li><a href="Cart.html">Cart</a></li>
+    </ul>
+  </div>
+</nav>
+</header>
+
+  <div class="container">
+    <h2>Areas we services</h2>
+    <div class="subheading">
+      Below are some areas we provide electrical services to. But, don't worry if your area is not listed, we likely service your area too!
+    </div>
+    <div class="area-grid">
+      <div>Ariyalur</div>
+      <div>Chengalpattu</div>
+      <div>Chennai</div>
+      <div>Coimbatore</div>
+      <div>Cuddalore</div>
+      <div>Dharmapuri</div>
+      <div>Dindigul</div>
+      <div>Erode</div>
+      <div>Kallakurichi</div>
+      <div>Kancheepuram</div>
+      <div>Kanniyakumari</div>
+      <div>Karur</div>
+      <div>Krishnagiri</div>
+      <div>Madurai</div>
+      <div>Mayiladuthurai</div>
+      <div>Nagapattinam</div>
+      <div>Namakkal</div>
+      <div>Nilgiris</div>
+      <div>Perambalur</div>
+      <div>Pudukkottai</div>
+      <div>Ramanathapuram</div>
+      <div>Ranipet</div>
+      <div>Salem</div>
+      <div>Sivaganga</div>
+      <div>Tenkasi</div>
+      <div>Thanjavur</div>
+      <div>Theni</div>
+      <div>Thoothukudi</div>
+      <div>Tiruchirappalli</div>
+      <div>Tirunelveli</div>
+      <div>Tirupathur</div>
+      <div>Tiruppur</div>
+      <div>Tiruvallur</div>
+      <div>Tiruvannamalai</div>
+      <div>Tiruvarur</div>
+      <div>Vellore</div>
+      <div>Villuppuram</div>
+      <div>Virudhunagar</div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span>Get in Touch with Electric Dreams Electrical Today</span>
+    <button class="btn">Call(+91)1234567890</button>
+  </div>
+
+<!-- Footer Section: Electric Dreams -->
+<footer class="footer-section">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <!-- Replace with SVG or image if needed -->
+        <span class="footer-logo-icon">ED</span>
+      </div>
+      <div class="footer-text">
+        <p>Voltaic Electrical provides expert residential, commercial, and emergency electrical services across Perth.</p>
+        <div class="footer-social">
+          <a href="#"><img src="instagram-icon.svg" alt="Instagram" /></a>
+          <a href="#"><img src="facebook-icon.svg" alt="Facebook" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-section-list">
+      <h4>Services</h4>
+      <ul>
+        <li>Lighting</li>
+        <li>Private Power Poles</li>
+        <li>Smoke Alarms</li>
+        <li>EV Chargers</li>
+        <li>Air Conditioning</li>
+        <li>Thermographic Imaging</li>
+        <li>View All</li>
+      </ul>
+    </div>
+    <div class="footer-section-list">
+      <h4>Company</h4>
+      <ul>
+        <li>About</li>
+        <li>Service Areas</li>
+        <li>Contact</li>
+        <li>Reviews</li>
+        <li>Resources</li>
+        <li>Sitemap</li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Get in Touch</h4>
+      <ul>
+        <li><span>📍</span> Location, Chennai</li>
+        <li><span>📞</span> +91 1234567890</li>
+        <li><span>✉</span> Support@electricdreams.com</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+
+</html>

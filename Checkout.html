@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Service</title>
+    <link rel="stylesheet" href="Electic.css">
+    <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+    .checkout-container {
+      display: flex;
+      gap: 36px;
+      justify-content: center;
+      margin: 0 auto;
+      max-width: 1300px;
+      padding: 36px 0 50px 0;
+    }
+    .service-card {
+      background: #e26923;
+      color: #fff;
+      padding: 28px 20px 16px 20px;
+      border-radius: 12px;
+      min-width: 385px;
+      max-width: 630px;
+      height: fit-content;
+      position: relative;
+      box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+    }
+    .service-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .service-header img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #fff;
+      object-fit: cover;
+      border: 1px solid #eee;
+    }
+    .service-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .service-title {
+      font-weight: 600;
+      font-size: 1.09em;
+      margin-bottom: 3px;
+      color: #fff;
+    }
+    .service-info {
+      font-size: 0.96em;
+      color: #fae0d4;
+    }
+    .payment-summary {
+      margin-top: 10px;
+      margin-bottom: 6px;
+      font-size: 0.99em;
+    }
+    .payment-summary-title {
+      font-weight: 600;
+      margin-bottom: 7px;
+      letter-spacing: 1px;
+      color: #fff;
+      border-bottom: 1px solid #fff3;
+      padding-bottom: 4px;
+      font-size: 1.01em;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+    .summary-row:last-child {
+      margin-bottom: 0;
+    }
+    .total-bold {
+      font-weight: 600;
+      color: #fff;
+    }
+    .to-pay {
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.09em;
+    }
+    .amount-label {
+      opacity: 0.8;
+    }
+    .actions-row {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 14px;
+      align-items: center;
+    }
+    .delete-btn, .proceed-btn {
+      background: none;
+      border: none;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1.02em;
+      cursor: pointer;
+      padding: 7px 18px;
+      border-radius: 20px;
+      transition: background .16s;
+    }
+    .delete-btn:hover {
+      background: #c2401a;
+    }
+    .proceed-btn {
+      float: right;
+      background: #fff;
+      color: #e26923;
+      box-shadow: 0 1px 4px #0001;
+    }
+    .proceed-btn:hover {
+      background: #ffdbc7;
+    }
+    .date-select-section {
+      margin: 24px 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .date-icon-box {
+      border: 1.2px solid #888;
+      border-radius: 7px;
+      background: #fff;
+      padding: 7px 12px;
+      margin-right: 6px;
+      font-size: 1.24em;
+      color: #333;
+      display: flex;
+      align-items: center;
+    }
+    .date-input {
+      padding: 9px 18px;
+      border-radius: 7px;
+      border: 1.2px solid #888;
+      font-size: 1.1em;
+      color: #222;
+      background: #fff;
+      width: 120px;
+      margin-left: 3px;
+    }
+    /* Checkout Form */
+    .checkout-form-card {
+      background: #fff;
+      border: 1.5px solid #888;
+      border-radius: 7px;
+      padding: 28px 30px 32px 30px;
+      width: 420px;
+      min-width: 300px;
+      max-width: 480px;
+      box-sizing: border-box;
+      height: fit-content;
+    }
+    .checkout-form-card h2 {
+      font-size: 1.4em;
+      font-weight: 600;
+      margin-bottom: 19px;
+      color: #222;
+    }
+    .form-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 13px;
+    }
+    .checkout-label {
+      font-size: 1em;
+      margin-bottom: 5px;
+      color: #333;
+      font-weight: 500;
+      display: block;
+    }
+    .checkout-form-card input {
+      padding: 8px 10px;
+      border: 1.2px solid #aaa;
+      border-radius: 4px;
+      width: 100%;
+      font-size: 1em;
+      background: #f9f9f9;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+    .checkout-form-card textarea {
+      padding: 8px 10px;
+      border: 1.2px solid #aaa;
+      border-radius: 4px;
+      width: 100%;
+      font-size: 1em;
+      background: #f9f9f9;
+      margin-bottom: 16px;
+      box-sizing: border-box;
+    }
+    .payment-methods-section {
+      margin-top: 16px;
+      margin-bottom: 20px;
+    }
+    .pay-btn {
+      width: 100%;
+      background: #e26923;
+      color: #fff;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.14em;
+      padding: 11px 0 10px 0;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 14px;
+      transition: background 0.16s;
+    }
+    .pay-btn:hover {
+      background: #bf4c11;
+    }
+    .pay-method-btn {
+      width: 100%;
+      margin-bottom: 9px;
+      padding: 8px 0;
+      border: 1.3px solid #bbb;
+      border-radius: 6px;
+      font-size: 1.07em;
+      font-weight: 500;
+      background: #f8f8f8;
+      color: #313131;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.1s;
+    }
+    .pay-method-btn img, .pay-method-btn svg {
+      height: 22px;
+      width: 40px;
+      vertical-align: middle;
+    }
+    .pay-method-btn:last-child {
+      margin-bottom: 0;
+    }
+    .pay-method-btn:hover {
+      background: #ebebeb;
+    }
+    @media (max-width: 900px) {
+      .checkout-container {
+        flex-direction: column;
+        align-items: center;
+      }
+      .service-card, .checkout-form-card {
+        width: 97%;
+        min-width: unset;
+      }
+    }
+  </style>
+</head>
+<body>
+  
+    <header>
+        <nav class="ee-navbar">
+  <div class="ee-navbar-top">
+    <div class="ee-navbar-brand">
+      <img src="IMG_20250618_142909_276-removebg-preview.png" alt="Electric Dreams" class="ee-logo">
+      <span class="ee-brand-text">Electric <br>dreams</span>
+    </div>
+    <div class="ee-navbar-actions">
+      <a href="tel:+911234567890" class="ee-btn ee-call-btn">Call(+91)1234567890</a>
+      <a href="Account.html" class="ee-btn ee-book-btn">Book Now</a>
+    </div>
+  </div>
+  <div class="ee-navbar-bottom">
+    <form class="ee-search-form">
+      <input type="text" placeholder="Search electricians" class="ee-search-input">
+      <span class="ee-search-icon">&#128269;</span>
+    </form>
+    <ul class="ee-nav-links">
+      <li><a href="Home.html">Home</a></li>
+      <li class="ee-dropdown">
+        <a>Services &#x25BC;</a>
+        <ul class="ee-dropdown-menu">
+          <li class="ee-dropdown ee-mega">
+  <a href="#"></a>
+  <div class="ee-mega-menu">
+    <div class="ee-mega-col">
+      <h4>Commercial services</h4>
+      <ul>
+        <li><a href="Services.html">Commercial Lighting Installation</a></li>
+        <li><a href="Account.html">Commercial Electrician</a></li>
+        <li><a href="About.html">Commercial Lighting</a></li>
+        <li><a href="Services.html">Commercial Switchboard</a></li>
+        <li><a href="Contact.html">Electrical Testing & Tagging</a></li>
+        <li><a href="Contact.html">Electrical Maintenance</a></li>
+        <li><a href="Services.html">Electrical Safety Inspection</a></li>
+        <li><a href="Rasidential.html">Emergency & Outdoor Security Lighting</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col">
+      <h4>Residential services</h4>
+      <ul>
+        <li><a href="Rasidential.html">Air Conditioner Installation</a></li>
+        <li><a href="Rasidential.html">Appliance Installation</a></li>
+        <li><a href="Rasidential.html">CCTV & Alarm Installation</a></li>
+        <li><a href="Rasidential.html">Digital Antenna & TV Installation</a></li>
+        <li><a href="#">Electrical Safety Inspection</a></li>
+        <li><a href="#">Energy Assessment & Management</a></li>
+        <li><a href="#">Smart Home Installation</a></li>
+        <li><a href="#">Lighting, Fans and PowerPoints</a></li>
+        <li><a href="#">Smoke Alarm Installation</a></li>
+        <li><a href="#">Switchboard Health Check</a></li>
+      </ul>
+    </div>
+    <div class="ee-mega-col ee-mega-desc">
+      <h4>Why Choose Us?</h4>
+      <p>
+        Trusted since 2015, we provide high-quality workmanship, competitive pricing, and outstanding customer service.
+      </p>
+    </div>
+  </div>
+</li>
+        </ul>
+      </li>
+      <li><a href="Emergency.html">Emergency electrician</a></li>
+      <li><a href="About.html">About</a></li>
+      <li><a href="Account.html">Contact</a></li>
+      <li><a href="Area-of-services.html">Areas we services</a></li>
+      <li><a href="Account.html">Account</a></li>
+      <li><a href="Cart.html">Cart</a></li>
+    </ul>
+  </div>
+</nav>
+</header>
+
+
+
+  <div class="checkout-container">
+    <!-- Left: Order summary/card and date section -->
+    <section>
+      <div class="service-card">
+        <div class="service-header">
+          <img src="https://img.icons8.com/ios-filled/50/ffffff/light-on.png" alt="Light icon"/>
+          <div class="service-details">
+            <div class="service-title">Bulb/tubelight holder installation</div>
+            <div class="service-info">Light quantity: 1<br>Amount: ₹109</div>
+          </div>
+        </div>
+        <div class="payment-summary">
+          <div class="payment-summary-title">Payment summary</div>
+          <div class="summary-row"><span class="amount-label">Item total</span><span>₹109</span></div>
+          <div class="summary-row"><span class="amount-label">Visitation fees</span><span>₹60</span></div>
+          <div class="summary-row"><span class="amount-label">Taxes and fees</span><span>₹19</span></div>
+          <div class="summary-row total-bold"><span>Total Amount</span><span>₹188</span></div>
+          <div class="summary-row to-pay"><span>Amount to pay</span><span>₹188</span></div>
+        </div>
+        <div class="actions-row">
+          <button class="delete-btn" type="button">Delete</button>
+          <button class="proceed-btn" type="button">Proceed</button>
+        </div>
+      </div>
+      <div class="date-select-section">
+        <div class="date-icon-box">
+          <i class="fa-regular fa-calendar"></i>
+        </div>
+        <input class="date-input" type="text" placeholder="DD/MM/YY"/>
+      </div>
+    </section>
+    <!-- Right: Checkout form/payment -->
+    <form class="checkout-form-card">
+      <h2>Checkout</h2>
+      <div class="form-row">
+        <div style="flex:1;">
+          <label class="checkout-label" for="fname">First Name</label>
+          <input id="fname" type="text" placeholder="First Name" required>
+        </div>
+        <div style="flex:1;">
+          <label class="checkout-label" for="lname">Last Name</label>
+          <input id="lname" type="text" placeholder="Last Name" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div style="flex:1;">
+          <label class="checkout-label" for="email">Email address</label>
+          <input id="email" type="email" placeholder="Email id" required>
+        </div>
+        <div style="flex:1;">
+          <label class="checkout-label" for="phone">Phone Number</label>
+          <input id="phone" type="tel" placeholder="Phone number" required>
+        </div>
+      </div>
+      <label class="checkout-label" for="address">Address</label>
+      <input id="address" type="text" placeholder="Address">
+      <div class="payment-methods-section">
+        <div class="checkout-label" style="margin-bottom:8px;">Payment Details</div>
+        <button class="pay-method-btn" type="button">
+          Pay with <img src="https://1000logos.net/wp-content/uploads/2021/11/UPI-Logo.png" alt="UPI" style="width:45px;height:18px;border-radius:2px;"/>
+        </button>
+        <button class="pay-method-btn" type="button">
+          Pay with <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/72/NPCI_LOGO.svg/2560px-NPCI_LOGO.svg.png" alt="NetBanking" style="height:18px;width:48px;object-fit:cover;"/>
+        </button>
+        <button class="pay-method-btn" type="button">
+          Pay with Card <img src="https://img.icons8.com/color/48/000000/visa.png" alt="VISA" style="width:37px;height:18px;border-radius:2px;"/>
+        </button>
+      </div>
+      <button class="pay-btn" type="submit">Pay Now</button>
+    </form>
+  </div>
+
+
+
+
+<!-- Footer Section: Electric Dreams -->
+<footer class="footer-section">
+  <div class="footer-content">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <!-- Replace with SVG or image if needed -->
+        <span class="footer-logo-icon">ED</span>
+      </div>
+      <div class="footer-text">
+        <p>Voltaic Electrical provides expert residential, commercial, and emergency electrical services across Perth.</p>
+        <div class="footer-social">
+          <a href="#"><img src="instagram-icon.svg" alt="Instagram" /></a>
+          <a href="#"><img src="facebook-icon.svg" alt="Facebook" /></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-section-list">
+      <h4>Services</h4>
+      <ul>
+        <li>Lighting</li>
+        <li>Private Power Poles</li>
+        <li>Smoke Alarms</li>
+        <li>EV Chargers</li>
+        <li>Air Conditioning</li>
+        <li>Thermographic Imaging</li>
+        <li>View All</li>
+      </ul>
+    </div>
+    <div class="footer-section-list">
+      <h4>Company</h4>
+      <ul>
+        <li>About</li>
+        <li>Service Areas</li>
+        <li>Contact</li>
+        <li>Reviews</li>
+        <li>Resources</li>
+        <li>Sitemap</li>
+      </ul>
+    </div>
+    <div class="footer-contact">
+      <h4>Get in Touch</h4>
+      <ul>
+        <li><span>📍</span> Location, Chennai</li>
+        <li><span>📞</span> +91 1234567890</li>
+        <li><span>✉</span> Support@electricdreams.com</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+
+</html>
